@@ -1,1 +1,96 @@
-/* Populated by ControlPanel in a later milestone. */
+#control-panel {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 300px;
+  box-sizing: border-box;
+  padding: 14px 16px;
+  background: rgba(15, 23, 42, 0.94);
+  border: 1px solid #334155;
+  border-radius: 10px;
+  color: #e2e8f0;
+  font-family: monospace;
+  font-size: 13px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  z-index: 10;
+}
+
+#control-panel h2 {
+  margin: 0 0 10px;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+}
+
+#control-panel .control {
+  display: grid;
+  grid-template-columns: 86px 1fr 62px;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+#control-panel input[type='number'] {
+  width: 62px;
+  background: #0f172a;
+  border: 1px solid #475569;
+  border-radius: 4px;
+  color: #e2e8f0;
+  font-family: monospace;
+  padding: 3px 5px;
+}
+
+#control-panel .buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0;
+}
+
+#control-panel .buttons button {
+  background: #1e293b;
+  border: 1px solid #475569;
+  border-radius: 6px;
+  color: #e2e8f0;
+  font-family: monospace;
+  font-size: 12px;
+  padding: 5px 8px;
+  cursor: pointer;
+}
+
+#control-panel .buttons button:hover {
+  background: #334155;
+}
+
+#control-panel .readouts {
+  line-height: 1.7;
+  margin-bottom: 10px;
+}
+
+#control-panel .readouts strong {
+  color: #38bdf8;
+  font-weight: normal;
+}
+
+#control-panel canvas#scope {
+  display: block;
+  width: 100%;
+  height: 120px;
+  border: 1px solid #334155;
+  border-radius: 6px;
+}
+
+#control-panel .legend {
+  margin-top: 6px;
+  color: #94a3b8;
+}
+
+#control-panel .swatch {
+  display: inline-block;
+  width: 14px;
+  height: 3px;
+  margin: 0 4px 2px 8px;
+  vertical-align: middle;
+}
+
+#control-panel .swatch.position { background: #38bdf8; }
+#control-panel .swatch.setpoint { background: #f59e0b; }
