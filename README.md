@@ -4,18 +4,10 @@ Interactive 2D ball-and-beam simulation built with Phaser 3 and TypeScript
 (bundled with Vite). A ball rolls on a pivoted beam; a discrete PID
 controller tilts the beam to hold the ball at a target position.
 
-## Prerequisites
-
-- [mise](https://mise.jdx.dev/) — the Node version is pinned locally in
-  `.mise/config.toml` (`node = "26.14.0"`). Trust the config once:
-
-  ```sh
-  mise trust
-  ```
-
 ## Run
 
 ```sh
+mise install
 npm install
 npm run dev
 ```
