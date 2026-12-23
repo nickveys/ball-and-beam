@@ -7,6 +7,7 @@ import {
   type PidGains,
   type PhysicsTelemetry,
 } from '../physics/BallBeamPhysics';
+import { ControlPanel } from '../ui/ControlPanel';
 
 const PIVOT_X = 480;
 const PIVOT_Y = 340;
@@ -91,6 +92,22 @@ export class SimulationScene extends Phaser.Scene {
     this.input.keyboard?.on('keydown-S', () => this.tiltManual(MANUAL_TILT_STEP));
 
     this.render();
+    this.wireControlPanel();
+  }
+
+  /** Build the HTML control panel and feed it telemetry from update(). */
+  private wireControlPanel(): void {
+    const container = document.getElementById('control-panel');
+    if (!container) return;
+    const panel = new ControlPanel(container, {
+      onGainsChange: (gains) => this.setGains(gains),
+      onSetpointChange: (value) => this.setSetpoint(value),
+      onReset: () => this.resetBall(),
+      onNudge: (deltaV) => this.nudge(deltaV),
+      onPauseToggle: () => this.togglePause(),
+      onModeChange: (mode) => this.setMode(mode),
+    });
+    this.onTelemetry = (telemetry) => panel.updateTelemetry(telemetry);
   }
 
   update(_time: number, delta: number): void {
