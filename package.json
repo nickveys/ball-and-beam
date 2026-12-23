@@ -16,8 +16,8 @@
     "phaser": "^3.90.0"
   },
   "devDependencies": {
-    "typescript": "^5.9.0",
-    "vite": "^7.0.0",
-    "vitest": "^3.2.4"
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
   }
 }
